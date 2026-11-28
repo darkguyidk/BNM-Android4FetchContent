@@ -5,7 +5,12 @@ Requires C++20 minimum.
 
 
 ## Getting Started
-See documentation on [ByNameModding.github.io](https://bynamemodding.github.io/).
+<details>
+  <summary>CMake</summary>
+
+  + Make sure you have `include(FetchContent)` above this in you CMakeLists.txt
+  + Add this to your CMakeLists.txt: ```FetchContent_Declare(BNM GIT_REPOSITORY https://github.com/darkguyidk/BNM-Android4FetchContent.git GIT_TAG master GIT_SHALLOW TRUE)```
+</details>
 
 ## Supported Unity versions: 5.6.4f1, 2017.x - 6000.0.x
 
