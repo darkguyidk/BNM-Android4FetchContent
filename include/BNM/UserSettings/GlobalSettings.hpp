@@ -101,7 +101,7 @@ static_assert(false, "ByNameModding requires C++20 and above!");
 #define BNM_OBFUSCATE_TMP(str) str // const char *
 
 // Shadowhook
-/*
+#ifdef USING_SHADOWHOOK_HOOK
 template<typename PTR_T, typename NEW_T, typename T_OLD>
 inline void *BasicHook(PTR_T ptr, NEW_T newMethod, T_OLD &oldBytes) {
     if ((void *) ptr != nullptr) return shadowhook_hook_func_addr((void *)ptr, (void *) newMethod, (void **) &oldBytes);
@@ -118,11 +118,11 @@ template<typename PTR_T>
 inline void Unhook(PTR_T ptr) {
     if ((void *) ptr != nullptr) shadowhook_unhook((void *)ptr);
 }
-*/
+#endif
 
 
 // Dobby
-/*
+#ifdef USING_DOBBY_HOOK
 #include <dobby.h>
 
 template<typename PTR_T, typename NEW_T, typename T_OLD>
@@ -141,9 +141,10 @@ template<typename PTR_T>
 inline void Unhook(PTR_T ptr) {
     if ((void *) ptr != nullptr) DobbyDestroy((void *)ptr);
 }
-*/
+#endif
 
-// Dummy
+// Nothing >:[
+#if !defined(USING_DOBBY_HOOK) && !defined(USING_SHADOWHOOK_HOOK)
 #include <cassert>
 
 static_assert(false, "No hooking software!");
@@ -164,7 +165,7 @@ template<typename PTR_T>
 inline void Unhook(PTR_T ptr) {
     if ((void *) ptr != nullptr) ((void)0);
 }
-
+#endif
 #include <dlfcn.h>
 
 // Если вам нужно скрыть вызовы dlfcn или использовать ваш dl для загрузки BNM в игре извне
